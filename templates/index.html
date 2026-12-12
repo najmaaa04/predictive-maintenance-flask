@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Machine health dashboard</h1>
+<div class="row g-3 my-2">
+  {% for label, value in [('Machine records', meta.dataset.records), ('Recorded failures', meta.dataset.failures),
+     ('Failure rate', '%.2f%%'|format(meta.dataset.failure_rate * 100)), ('Alarm threshold', '%.1f%%'|format(meta.threshold * 100))] %}
+  <div class="col-6 col-md-3"><div class="panel"><div class="figure">{{ value }}</div>{{ label }}</div></div>
+  {% endfor %}
+</div>
+<div class="panel mt-3">
+  <h2>Model evaluation on test data</h2>
+  <p>Selected model: <strong>{{ meta.model_name }}</strong></p>
+  <div class="table-responsive">
+    <table class="table align-middle">
+      <thead><tr>{% for key in meta.metrics[0] %}<th>{{ key }}</th>{% endfor %}</tr></thead>
+      <tbody>
+        {% for m in meta.metrics %}
+        <tr class="{{ 'table-warning' if m.Model == meta.model_name }}">
+          {% for value in m.values() %}<td>{{ '%.3f'|format(value) if value is float else value }}</td>{% endfor %}
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

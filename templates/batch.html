@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Check many machines</h1>
+<form method="post" enctype="multipart/form-data" class="panel d-flex flex-wrap gap-2">
+  <input class="form-control w-auto" type="file" name="file" accept=".csv" required>
+  <button class="btn btn-primary">Predict from CSV</button>
+  <small class="w-100">Needed columns: Type, {{ fields|join(', ') }}. Maximum 5 MB.</small>
+</form>
+{% if errors %}
+<div class="alert alert-danger mt-3">
+  {% if skipped %}<strong>{{ skipped }} row(s) skipped.</strong>{% endif %}
+  {% for e in errors %}<div>{{ e }}</div>{% endfor %}
+</div>
+{% endif %}
+{% if rows %}
+<div class="panel mt-3">
+  <h2>Results for {{ total }} machines</h2>
+  <p>{% for level in ['High', 'Medium', 'Low'] %}<span class="badge text-bg-{{ badge[level] }} me-2">{{ level }}: {{ counts.get(level, 0) }}</span>{% endfor %}</p>
+  {% if total > 500 %}<p>Showing the 500 highest-risk rows.</p>{% endif %}
+  <div class="table-responsive">
+    <table class="table table-sm">
+      <thead><tr>{% for key in rows[0] %}<th>{{ key }}</th>{% endfor %}</tr></thead>
+      <tbody>
+        {% for row in rows %}
+        <tr>
+          {% for key, value in row.items() %}
+          <td>{% if key == 'Probability' %}{{ '%.1f%%'|format(value * 100) }}{% elif key == 'Risk' %}<span class="badge text-bg-{{ badge[value] }}">{{ value }}</span>{% else %}{{ value }}{% endif %}</td>
+          {% endfor %}
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endif %}
+{% endblock %}

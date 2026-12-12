@@ -1,0 +1,9 @@
+body { background: #eef1f4; color: #1d2b36; font-family: Barlow, system-ui, sans-serif; }
+h1 { font-weight: 700; font-size: 2rem; margin-bottom: 1rem; }
+h2 { font-weight: 600; font-size: 1.3rem; }
+.topbar { background: #1d3a4f; color: #fff; border-bottom: 5px solid #f2b705; }
+.topbar a { color: #cfdbe4; text-decoration: none; }
+.topbar a.active, .topbar a:hover { color: #f2b705; }
+.panel { background: #fff; border: 1px solid #d3dbe2; border-radius: 6px; padding: 1.25rem; }
+.figure { font-size: 2.4rem; font-weight: 700; line-height: 1.1; }
+.btn-primary { --bs-btn-bg: #1d3a4f; --bs-btn-border-color: #1d3a4f; --bs-btn-hover-bg: #2b5573; }

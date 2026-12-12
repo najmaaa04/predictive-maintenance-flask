@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Check one machine</h1>
+<div class="row g-3">
+  <div class="col-lg-6">
+    <form method="post" class="panel">
+      <label class="form-label" for="type">Product type</label>
+      <select class="form-select mb-3" id="type" name="Type">
+        {% for code, label in [('L','Low'), ('M','Medium'), ('H','High')] %}
+        <option value="{{ code }}" {{ 'selected' if form.get('Type') == code }}>{{ code }} ({{ label }} quality)</option>
+        {% endfor %}
+      </select>
+      {% for name in fields %}
+      <label class="form-label" for="f{{ loop.index }}">{{ name }}</label>
+      <input class="form-control mb-3" id="f{{ loop.index }}" type="number" step="any" required name="{{ name }}"
+             min="{{ limits[name][0] }}" max="{{ limits[name][1] }}" value="{{ form.get(name, '') }}">
+      {% endfor %}
+      <button class="btn btn-primary">Predict failure risk</button>
+    </form>
+  </div>
+  <div class="col-lg-6">
+    {% for e in errors %}<div class="alert alert-danger">{{ e }}</div>{% endfor %}
+    {% if result is not none %}
+    <div class="panel">
+      <h2>{{ result.Prediction }}</h2>
+      <div class="figure">{{ '%.1f'|format(result.Probability * 100) }}%</div>
+      <p>failure probability</p>
+      <span class="badge text-bg-{{ badge[result.Risk] }} fs-6">{{ result.Risk }} risk</span>
+    </div>
+    {% for w in warnings %}<div class="alert alert-warning mt-3">{{ w }}</div>{% endfor %}
+    {% elif not errors %}
+    <p>Enter the sensor readings and select Predict failure risk.</p>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}
