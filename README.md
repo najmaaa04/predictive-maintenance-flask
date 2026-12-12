@@ -60,4 +60,4 @@ On macOS or Linux, activate with `source venv/bin/activate`.
 ![Dashboard](screenshots/dashboard.png)
 ![Single prediction](screenshots/single_prediction.png)
 ![Batch results](screenshots/batch_results.png)
-![Validation error](screenshots/validation_error.png)
+
